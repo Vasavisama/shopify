@@ -25,9 +25,9 @@
                 $fontStyle = $theme ? $theme->font_style : 'normal';
                 $fontSize = $theme ? $theme->font_size . 'px' : '16px';
             @endphp
-            <div class="rounded-lg shadow-lg overflow-hidden" style="background-color: {{ $bgColor }}; color: {{ $fontColor }}; font-family: {{ $fontStyle }}; font-size: {{ $fontSize }};">
+            <div class="rounded-lg shadow-lg overflow-hidden" style= color: {{ $fontColor }}; font-family: {{ $fontStyle }}; font-size: {{ $fontSize }};">
                 @if($store->logo_path)
-                    <img class="w-full h-48 object-cover" src="{{ asset('storage/' . $store->logo_path) }}" alt="{{ $store->name }} logo">
+                    <img class="w-full h-48 object-cover" src="{{ $store->logo_path }}" alt="{{ $store->name }} logo">
                 @else
                     <div class="w-full h-48 flex items-center justify-center bg-gray-200">
                         <span class="text-gray-500">No Logo</span>

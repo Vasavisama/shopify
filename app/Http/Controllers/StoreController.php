@@ -7,12 +7,23 @@ use App\Models\Store;
 use App\Models\Theme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-
+use Cloudinary\Configuration\Configuration;
+use Cloudinary\Api\Upload\UploadApi;
 class StoreController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+    protected $uploadApi;
+
+    public function __construct()
+    {
+        // Configure Cloudinary
+        Configuration::instance(env('CLOUDINARY_URL'));
+
+        // Instantiate UploadApi
+        $this->uploadApi = new UploadApi();
+    }
     public function index()
     {
         $stores = Store::with('theme')->latest()->paginate(10);
@@ -32,27 +43,37 @@ class StoreController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'domain' => 'required|string|max:255|unique:stores',
-            'theme_id' => 'required|exists:themes,id',
-            'logo' => 'nullable|image|max:2048',
-            'description' => 'nullable|string',
-            'multi_channel_sales' => 'nullable|boolean',
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'domain' => 'required|string|max:255|unique:stores',
+        'theme_id' => 'required|exists:themes,id',
+        'logo' => 'nullable|image|max:2048',
+        'description' => 'nullable|string',
+        'multi_channel_sales' => 'nullable|boolean',
+    ]);
+
+    if ($request->hasFile('logo')) {
+        $uploadedFile = $request->file('logo');
+        $uploadResult = $this->uploadApi->upload($uploadedFile->getRealPath(), [
+            'folder' => 'profiles',
+            'resource_type' => 'image',
+            'transformation' => [
+                ['width' => 300, 'height' => 300, 'crop' => 'fill'],
+            ],
         ]);
-
-        if ($request->hasFile('logo')) {
-            $validated['logo_path'] = $request->file('logo')->store('logos', 'public');
-        }
-        $validated['user_id'] = auth()->id();
-
-        $store = Store::create($validated);
-
-        ApplyThemeToStore::dispatch($store);
-
-        return redirect()->route('admin.stores.index')->with('success', 'Store created successfully. The theme is being applied in the background.');
+        $validated['logo_path'] = $uploadResult['secure_url']; // or logo_path
     }
+
+    $validated['user_id'] = auth('api')->id();
+
+    $store = Store::create($validated);
+
+    ApplyThemeToStore::dispatch($store);
+
+    return redirect()->route('admin.stores.index')->with('success', 'Store created successfully. The theme is being applied in the background.');
+}
+
 
     public function show(Store $store)
     {

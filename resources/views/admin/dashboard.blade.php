@@ -68,7 +68,7 @@
             @forelse ($stores->take(3) as $store)
                 <div class="rounded-lg shadow-lg overflow-hidden bg-white">
                     @if($store->logo_path)
-                        <img class="w-full h-48 object-cover" src="{{ asset('storage/' . $store->logo_path) }}" alt="{{ $store->name }} logo">
+                        <img class="w-full h-48 object-cover" src="{{$store->logo_path}}" alt="{{ $store->name }} logo">
                     @else
                         <div class="w-full h-48 flex items-center justify-center bg-gray-200">
                             <span class="text-gray-500">No Logo</span>
