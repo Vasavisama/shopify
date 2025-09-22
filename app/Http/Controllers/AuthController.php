@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Welcomemail;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Mailer;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Tymon\JWTAuth\Facades\JWTAuth;
@@ -35,16 +38,11 @@ class AuthController extends Controller
                 'role' => $validated['role'],
             ]);
 
-            if ($user->role === 'user') {
-                $user->store()->create([
-                    'name' => $user->name . "'s Store",
-                    'domain' => str_replace(' ', '-', strtolower($user->name)) . '.example.com',
-                ]);
-            }
-
             $token = JWTAuth::fromUser($user);
             session(['jwt_token' => $token]);
             Log::info('User registered and token stored:', ['user_id' => $user->id, 'role' => $user->role]);
+
+            Mail::to($user->email)->send(new Welcomemail($user));
 
             return redirect()->route('login')->with('success', 'Registration successful!');
         } catch (JWTException $e) {

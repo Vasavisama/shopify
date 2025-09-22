@@ -50,7 +50,6 @@
         <div>
             <a href="{{ route('register') }}" class="button button-blue">Register</a>
             <a href="{{ route('login') }}" class="button button-green">Login</a>
-        
         </div>
     </div>
 </body>
