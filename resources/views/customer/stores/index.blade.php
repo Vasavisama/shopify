@@ -9,7 +9,7 @@
             <div style="background: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden; transition: 0.3s;">
                 <a href="{{ route('customer.stores.show', $store) }}" style="text-decoration: none; color: inherit;">
                     @if($store->logo_path)
-                        <img src="{{ asset('storage/' . $store->logo_path) }}" alt="{{ $store->name }} logo" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="{{  $store->logo_path }}" alt="{{ $store->name }} logo" style="width: 100%; height: 200px; object-fit: cover;">
                     @else
                         <div style="width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; background: #e5e7eb; color: #6b7280;">
                             No Logo

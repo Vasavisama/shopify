@@ -37,13 +37,7 @@ class ThemeController extends Controller
             'font_style' => 'required|string|in:serif,sans-serif,monospace',
             'font_color' => 'required|string|size:7', // basic hex color validation
             'font_size' => 'required|string|in:small,medium,large',
-            'logo' => 'nullable|image|max:2048',
-            'custom_css' => 'nullable|string',
         ]);
-
-        if ($request->hasFile('logo')) {
-            $validated['logo_path'] = $request->file('logo')->store('logos', 'public');
-        }
 
         $theme = Theme::create($validated);
 
@@ -79,17 +73,9 @@ class ThemeController extends Controller
             'font_style' => 'required|string|in:serif,sans-serif,monospace',
             'font_color' => 'required|string|size:7',
             'font_size' => 'required|string|in:small,medium,large',
-            'logo' => 'nullable|image|max:2048',
-            'custom_css' => 'nullable|string',
+
         ]);
 
-        if ($request->hasFile('logo')) {
-            // Delete old logo if it exists
-            if ($theme->logo_path) {
-                Storage::disk('public')->delete($theme->logo_path);
-            }
-            $validated['logo_path'] = $request->file('logo')->store('logos', 'public');
-        }
 
         $theme->update($validated);
 
@@ -103,9 +89,7 @@ class ThemeController extends Controller
      */
     public function destroy(Theme $theme)
     {
-        if ($theme->logo_path) {
-            Storage::disk('public')->delete($theme->logo_path);
-        }
+        
 
         $theme->delete();
 

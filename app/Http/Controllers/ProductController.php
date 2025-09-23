@@ -5,12 +5,24 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Store;
 use Illuminate\Http\Request;
+use Cloudinary\Configuration\Configuration;
+use Cloudinary\Api\Upload\UploadApi;
 
 class ProductController extends Controller
 {
     /**
      * Show the form for creating a new resource.
      */
+    protected $uploadApi;
+
+    public function __construct()
+    {
+        // Configure Cloudinary
+        Configuration::instance(env('CLOUDINARY_URL'));
+
+        // Instantiate UploadApi
+        $this->uploadApi = new UploadApi();
+    }
     public function create(Request $request)
     {
         $stores = Store::all();
@@ -27,8 +39,20 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'store_id' => 'required|exists:stores,id',
             'description' => 'nullable|string',
+            'logo' => 'nullable|image|max:2048',
             'price' => 'required|numeric|min:0',
         ]);
+        if ($request->hasFile('logo')) {
+        $uploadedFile = $request->file('logo');
+        $uploadResult = $this->uploadApi->upload($uploadedFile->getRealPath(), [
+            'folder' => 'profiles',
+            'resource_type' => 'image',
+            'transformation' => [
+                ['width' => 300, 'height' => 300, 'crop' => 'fill'],
+            ],
+        ]);
+        $validated['logo'] = $uploadResult['secure_url']; // or logo_path
+    }
 
         $product = Product::create($validated);
 

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\Store;
+ use App\Http\Controllers\RazorpayController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -57,6 +58,13 @@ Route::middleware(['auth'])->group(function () {
         return view('dashboard.user', compact('stores', 'addresses'));
     })->middleware('role:user')->name('dashboard.user');
 
+
+
+
+    Route::get('/razorpay', [RazorpayController::class, 'index'])->name('razorpay.checkout');
+    Route::post('/razorpay/payment', [RazorpayController::class, 'payment'])->name('razorpay.payment');
+    Route::post('/razorpay/success', [RazorpayController::class, 'success'])->name('razorpay.success');
+
     Route::get('/customer/address/create', [CustomerController::class, 'createAddress'])->name('customer.address.create');
     Route::post('/customer/address', [CustomerController::class, 'storeAddress'])->name('customer.address.store');
     Route::get('/customer/addresses', [CustomerController::class, 'addresses'])->name('customer.addresses.index');
@@ -64,3 +72,5 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/customer/address/{address}', [CustomerController::class, 'updateAddress'])->name('customer.address.update');
     Route::post('/customer/address/select', [CustomerController::class, 'selectAddress'])->name('customer.address.select');
 });
+
+

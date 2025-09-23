@@ -20,7 +20,13 @@
                     <div class="col-md-4">
                         <div class="card mb-4">
                             <div class="card-body">
-                                <h5 class="card-title">{{ $product->name }}</h5>
+                                @if($product->logo)
+                                    <img class="w-full h-48 object-cover" src="{{ $product->logo}}" alt="{{ $product->name }} image">
+                                @else
+                                    <div class="w-full h-48 flex items-center justify-center bg-gray-200">
+                                        <span class="text-gray-500">No Image</span>
+                                    </div>
+                                @endif
                                 <p class="card-text">{{ $product->description }}</p>
                                 <p class="card-text"><strong>Price:</strong> ${{ $product->price }}</p>
                                 <form action="{{ route('cart.add', $product) }}" method="POST">

@@ -11,6 +11,7 @@
     </div>
 
     <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+
         <div class="mb-4">
             <label class="block text-gray-700 text-sm font-bold mb-2">Domain</label>
             <p class="text-gray-700">{{ $store->domain }}</p>
@@ -44,8 +45,8 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
         @forelse ($store->products as $product)
             <div class="rounded-lg shadow-lg overflow-hidden" style="background-color: {{ $bgColor }}; color: {{ $fontColor }}; font-family: {{ $fontStyle }}; font-size: {{ $fontSize }};">
-                @if($product->image_path)
-                    <img class="w-full h-48 object-cover" src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }} image">
+                @if($product->logo)
+                    <img class="w-full h-48 object-cover" src="{{ $product->logo}}" alt="{{ $product->name }} image">
                 @else
                     <div class="w-full h-48 flex items-center justify-center bg-gray-200">
                         <span class="text-gray-500">No Image</span>

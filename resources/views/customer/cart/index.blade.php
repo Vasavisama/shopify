@@ -34,6 +34,7 @@
                                 </form>
                             </div>
                         </td>
+
                         <td>${{ $details['price'] * $details['quantity'] }}</td>
                         <td>
                             <form action="{{ route('cart.remove', $id) }}" method="POST" class="d-inline">
@@ -73,9 +74,12 @@
             </div>
             <div class="col-md-6 text-end">
                 <h3 class="fw-bold">Total Bill: ${{ number_format($total, 2) }}</h3>
-                <button type="button" class="btn btn-primary" @if(!$selectedAddress) disabled @endif>
+                <a href="{{ route('razorpay.checkout') }}" class="">
+                    <button type="button" class="btn btn-primary" @if(!$selectedAddress) disabled @endif>
                     Proceed to Checkout
                 </button>
+                </a>
+
             </div>
         </div>
     @else

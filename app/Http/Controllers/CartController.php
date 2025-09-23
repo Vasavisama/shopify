@@ -38,7 +38,8 @@ class CartController extends Controller
                 "name" => $product->name,
                 "quantity" => 1,
                 "price" => $product->price,
-                "description" => $product->description
+                "description" => $product->description,
+                "logo" => $product->logo ?$product->logo : null,
             ];
         }
 
